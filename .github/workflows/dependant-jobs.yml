@@ -1,0 +1,39 @@
+name: Dependent Jobs Workflow
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start Build Process
+        run: echo "Building application..."
+
+      - name: Simulate Application Build
+        run: sleep 5
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start Test Process
+        run: echo "Running tests..."
+
+      - name: Simulate Test Execution
+        run: sleep 5
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Start Deployment Process
+        run: echo "Deploying application..."
+
+      - name: Simulate Application Deployment
+        run: sleep 5
