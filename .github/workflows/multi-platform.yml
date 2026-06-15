@@ -1,0 +1,61 @@
+name: Multi-Platform Workflow
+
+on:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  ubuntu-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Print OS Information
+        run: echo "Running on Ubuntu"
+
+      - name: Display System Details
+        run: uname -a
+
+      - name: Create and Display File
+        run: |
+          echo "Hello from Ubuntu" > message.txt
+          cat message.txt
+
+  windows-job:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Print OS Information
+        run: echo "Running on Windows"
+
+      - name: Display System Details
+        run: systeminfo
+
+      - name: Create and Display File
+        run: |
+          echo Hello from Windows > message.txt
+          type message.txt
+
+  macos-job:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Print OS Information
+        run: echo "Running on macOS"
+
+      - name: Display System Details
+        run: uname -a
+
+      - name: Create and Display File
+        run: |
+          echo "Hello from macOS" > message.txt
+          cat message.txt
