@@ -16,5 +16,5 @@ public class ICE5_NavroseJohal {
     public static void main(String[] args) {
         // TODO code application logic here
     }
-    
+      
 }
